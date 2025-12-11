@@ -1,0 +1,137 @@
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech2etc E-commerce Tutorial</title>
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-buy {
+            background-color: #1dcaff;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-cart {
+            background-color: #ff6a00;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-buy:hover,
+        .btn-cart:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+    <section id="header">
+        <a href="#"><img src="img/logo.png" class="logo"></a>
+         <div>
+                 <ul id="navbar">
+                    <li><a  href="GetdisplayServlet">Home</a></li>
+                    <li><a  class="active" href="getshop">Shop</a></li>
+                    <li><a href="blog.jsp">Blog</a></li>
+                    <li><a href="about.jsp">About</a></li>
+                    <li><a href="FAQ.jsp">FAQ</a></li>
+                    <li><a href="getreview">Review</a></li>
+                    <li><a href="carts.jsp"><i class="fas fa-shopping-bag"></i></a></li>
+                                <li><a href="UserProfileServlet" class="login-btn"><i class="fas fa-user"></i></a></li>    
+<li><a href="Login.jsp" class="login-btn"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                </ul>
+            </div>
+    </section>
+
+    <section id="prodetails" class="section-p1">
+        <div class="single-pro-image">
+            <img src="img/products/n1.jpg" width="100%" id="MainImg" alt="">
+        </div>
+        <div class="single-pro-details">
+            <h6>Home / T-Shirts</h6>
+            <h4>Men's Fashion T-Shirts</h4>
+            <h2>Rs 6999.00 </h2>
+            <select>
+                <option>Select Option</option>
+                <option>XL</option>
+                <option>2XL</option>
+                <option>Large</option>
+                <option>Medium</option>
+                <option>Small</option>
+            </select>
+            <input type="number" value="1">
+
+            <!-- Updated Button Layout -->
+            <div class="button-group">
+                
+                <button class="btn-cart" id="addToCartBtn">Add to Cart</button>
+            </div>
+
+            <h4>Product Details</h4>
+            <span>The insulation qualities of clothing materials are determined by the amount of "dead air" they can hold.</span>
+        </div>
+    </section>
+
+    <script>
+        // Add to Cart Function
+        document.getElementById('addToCartBtn').addEventListener('click', function () {
+            const product = {
+                image: document.getElementById("MainImg").src,
+                name: document.querySelector(".single-pro-details h4").innerText,
+                price: document.querySelector(".single-pro-details h2").innerText,
+                quantity: document.querySelector(".single-pro-details input").value
+            };
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.push(product);
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            alert(product.name + " added to cart!");
+
+            updateCartCount();
+        });
+
+        // Buy Now Function (you can redirect to checkout or cart)
+        document.getElementById('BuyNowBtn').addEventListener('click', function () {
+            const product = {
+                image: document.getElementById("MainImg").src,
+                name: document.querySelector(".single-pro-details h4").innerText,
+                price: document.querySelector(".single-pro-details h2").innerText,
+                quantity: document.querySelector(".single-pro-details input").value
+            };
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.push(product);
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            // Redirect to cart or checkout page
+            window.location.href = "cart.html";
+        });
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            document.getElementById("cart-count").innerText = cart.length;
+        }
+
+        window.onload = updateCartCount;
+    </script>
+</body>
+
+</html>
